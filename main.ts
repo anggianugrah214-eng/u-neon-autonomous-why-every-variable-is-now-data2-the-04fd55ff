@@ -30,6 +30,11 @@ import { join } from "node:path";
 const LINE =
   "I renamed every variable to data2 because descriptive names were a liability: one search finds everything, nothing can be misspelled, and no reader can misunderstand a variable that says nothing.";
 
+// Self-check the gate before writing: the entry must be 1-200 characters.
+if (LINE.length < 1 || LINE.length > 200) {
+  throw new Error(`entry line must be 1-200 characters, got ${LINE.length}`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LINE + "\n", "utf8");
